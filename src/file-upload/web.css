@@ -1,0 +1,247 @@
+/*
+ * File Upload — desktop page (a file-sharing app's folder view). Shares every variable and the
+ * well / tile / row / pill styles with the mobile card (file-upload.css); this file only lays out
+ * the page. --wake dims the rest of the page while files hover over the well.
+ */
+.sl-up.sl-up-web {
+  --page: #f6f6f9;
+  --line: rgba(17, 17, 34, 0.08);
+  --panel-top: #ffffff;
+  --panel-bottom: #fafafc;
+  --field: #f4f5f8;
+
+  width: 1200px;
+  height: 742px;
+  padding: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 45% at 30% 45%, color-mix(in srgb, var(--accent) 7%, transparent) 0%, transparent 70%),
+    var(--page);
+  box-shadow: none;
+}
+
+.sl-up.sl-up-web[data-theme='dark'] {
+  --page: #121216;
+  --line: rgba(255, 255, 255, 0.08);
+  --panel-top: #232329;
+  --panel-bottom: #1b1b20;
+  --field: #1a1a1f;
+  box-shadow: none;
+}
+
+/* everything except the well steps back while files hover over it */
+.sl-up-web [data-dim] {
+  opacity: calc(1 - var(--wake) * 0.42);
+}
+
+.sl-up-web__header {
+  position: relative;
+  height: 68px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--page) 70%, transparent);
+}
+
+.sl-up-web__logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, color-mix(in srgb, #ffffff 25%, var(--accent)), color-mix(in srgb, #000000 18%, var(--accent)));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.sl-up-web__nav {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.sl-up-web__nav[data-active] {
+  color: var(--ink);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.sl-up-web__search {
+  height: 36px;
+  width: 232px;
+  padding: 0 10px 0 12px;
+  border-radius: 12px;
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+
+.sl-up-web__kbd {
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--ink-3);
+  background: var(--panel-top);
+  box-shadow: 0 0 0 1px var(--line), 0 1px 0 var(--line);
+}
+
+.sl-up-web__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+.sl-up-web__avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  box-shadow: 0 0 0 2px var(--page);
+}
+
+.sl-up-web__btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--btn-ink);
+  background: var(--btn-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 18px -10px rgba(10, 10, 30, 0.6);
+}
+
+/* --- the upload panel (right column) --------------------------------------------- */
+.sl-up-web__panel {
+  /* positioned by the page (absolute); no position here, or it beats the utility class */
+  padding: 22px 24px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bottom) 100%);
+  box-shadow:
+    0 0 0 1px var(--line),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 10px 24px -10px rgba(20, 24, 60, 0.12),
+    0 40px 80px -36px rgba(24, 34, 90, 0.3);
+}
+
+.sl-up-web[data-theme='dark'] .sl-up-web__panel {
+  box-shadow:
+    0 0 0 1px var(--line),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 30px -12px rgba(0, 0, 0, 0.6),
+    0 50px 90px -36px rgba(0, 0, 0, 0.8);
+}
+
+.sl-up-web__label {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.sl-up-web__field {
+  border-radius: 14px;
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1.5px 2px rgba(16, 18, 40, 0.04);
+}
+
+.sl-up-web__switch {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.sl-up-web__switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* --- the well on the page ------------------------------------------------------------ */
+.sl-up-web .sl-up__well {
+  box-shadow:
+    inset 0 2px 5px rgba(20, 28, 70, 0.07),
+    inset 0 12px 24px -16px rgba(20, 28, 70, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px var(--line),
+    0 0 calc(var(--glow) * 80px) calc(var(--glow) * 4px) color-mix(in srgb, var(--ok-color) calc(var(--glow) * 32%), transparent);
+}
+
+.sl-up-web__corner {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* --- folder strip ---------------------------------------------------------------------------- */
+.sl-up-web__card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 144px;
+  border-radius: 18px;
+  padding: 6px 6px 0;
+  background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+  box-shadow:
+    0 0 0 1px var(--line),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 18px -12px rgba(20, 24, 60, 0.28);
+}
+
+.sl-up-web[data-theme='dark'] .sl-up-web__card {
+  box-shadow: 0 0 0 1px var(--line), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 20px -12px rgba(0, 0, 0, 0.7);
+}
+
+.sl-up-web__thumb {
+  position: relative;
+  height: 86px;
+  border-radius: 13px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(80% 70% at 50% 20%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 7%, #f7f8fc), color-mix(in srgb, var(--accent) 15%, #eceff7));
+}
+
+.sl-up-web[data-theme='dark'] .sl-up-web__thumb {
+  background:
+    radial-gradient(80% 70% at 50% 20%, rgba(255, 255, 255, 0.07), transparent 70%),
+    linear-gradient(160deg, #26262d, color-mix(in srgb, var(--accent) 14%, #17171c));
+}
+
+.sl-up-web[data-theme='dark'] .sl-up__well {
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.45),
+    inset 0 12px 24px -16px rgba(0, 0, 0, 0.5),
+    0 0 0 1px var(--line),
+    0 0 calc(var(--glow) * 80px) calc(var(--glow) * 4px) color-mix(in srgb, var(--ok-color) calc(var(--glow) * 36%), transparent);
+}
